@@ -1,0 +1,234 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: #222;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+header#hero_container {
+  display: flex;
+  flex-direction: column;
+  min-height: 560px;
+  color: #fff;
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), url("https://lpnu.ua/sites/default/files/default_images/Lviv-Polytechnic_default.jpg") center / cover, #5f1020;
+}
+header#hero_container .hero__skip {
+  position: absolute;
+  left: -9999px;
+}
+header#hero_container .hero__skip:focus {
+  left: 8px;
+  top: 8px;
+  padding: 8px;
+  background: #fff;
+  color: #000;
+}
+header#hero_container .hero__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+}
+@media (min-width: 768px) {
+  header#hero_container .hero__top {
+    padding: 16px 32px;
+  }
+}
+header#hero_container .hero__logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+header#hero_container .hero__logo img {
+  height: 72px;
+}
+header#hero_container .hero__logo-text {
+  display: none;
+  font-size: 18px;
+  font-weight: 600;
+}
+@media (min-width: 768px) {
+  header#hero_container .hero__logo-text {
+    display: inline;
+  }
+}
+header#hero_container .hero__tools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+header#hero_container .lang {
+  display: flex;
+  gap: 4px;
+}
+header#hero_container .lang a {
+  padding: 4px 8px;
+  font-size: 13px;
+}
+header#hero_container .lang a:hover, header#hero_container .lang a[aria-current] {
+  background: #8c1b2f;
+}
+header#hero_container .search {
+  display: flex;
+  gap: 4px;
+}
+header#hero_container .search input {
+  width: 140px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+@media (min-width: 768px) {
+  header#hero_container .search input {
+    width: 200px;
+  }
+}
+header#hero_container .search button {
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+}
+header#hero_container .nav-toggle {
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: none;
+  color: #fff;
+}
+@media (min-width: 1024px) {
+  header#hero_container .nav-toggle {
+    display: none;
+  }
+}
+header#hero_container .main-nav {
+  display: none;
+  background: rgba(95, 16, 32, 0.85);
+}
+header#hero_container .main-nav.is-open {
+  display: block;
+}
+@media (min-width: 1024px) {
+  header#hero_container .main-nav {
+    display: block;
+  }
+}
+@media (min-width: 1024px) {
+  header#hero_container .main-nav > ul {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0 32px;
+  }
+}
+header#hero_container .main-nav > ul > li {
+  position: relative;
+}
+header#hero_container .main-nav > ul > li > a {
+  display: block;
+  padding: 0 16px;
+  line-height: 56px;
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+header#hero_container .main-nav > ul > li:hover > a {
+  background: #8c1b2f;
+}
+header#hero_container .main-nav > ul > li:hover > .submenu {
+  display: block;
+}
+header#hero_container .submenu {
+  display: none;
+  background: #fff;
+  color: #222;
+}
+header#hero_container .submenu a {
+  display: block;
+  padding: 9px 18px;
+  font-size: 14px;
+}
+header#hero_container .submenu a:hover {
+  color: #8c1b2f;
+}
+@media (min-width: 1024px) {
+  header#hero_container .submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 50;
+    min-width: 300px;
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+}
+header#hero_container .hero__news {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  padding: 40px 16px 24px;
+}
+@media (min-width: 768px) {
+  header#hero_container .hero__news {
+    padding: 40px 32px 24px;
+  }
+}
+header#hero_container .hero__news h2 {
+  margin: 0;
+  max-width: 820px;
+  font-size: clamp(24px, 3.2vw, 42px);
+}
+header#hero_container .hero__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.45);
+}
+@media (min-width: 768px) {
+  header#hero_container .hero__bottom {
+    padding: 16px 32px;
+  }
+}
+header#hero_container .quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+header#hero_container .quick a {
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  font-size: 14px;
+}
+header#hero_container .quick a:hover {
+  background: #8c1b2f;
+}
+header#hero_container .partners {
+  display: flex;
+  gap: 18px;
+}
+header#hero_container .partners img {
+  height: 40px;
+  padding: 3px 6px;
+  background: #fff;
+  border-radius: 4px;
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лабораторна робота 8 — SCSS</title>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="scss/scss.scss">
+</head>
+<body>
+
+<header id="hero_container">
+  <a class="hero__skip" href="#main-content">Перейти до основного вмісту</a>
+
+  <div class="hero__top">
+    <a class="hero__logo" href="https://lpnu.ua/">
+      <img src="https://lpnu.ua/themes/lpnu/logo.png" alt="Офіційний логотип Львівської політехніки">
+      <span class="hero__logo-text">Національний університет «Львівська політехніка»</span>
+    </a>
+
+    <div class="hero__tools">
+      <ul class="lang" aria-label="Мова">
+        <li><a href="https://lpnu.ua/" aria-current="true">UK</a></li>
+        <li><a href="https://lpnu.ua/en">EN</a></li>
+        <li><a href="https://lpnu.ua/de">DE</a></li>
+        <li><a href="https://lpnu.ua/es">ES</a></li>
+        <li><a href="https://lpnu.ua/fr">FR</a></li>
+        <li><a href="https://lpnu.ua/it">IT</a></li>
+        <li><a href="https://lpnu.ua/pl">PL</a></li>
+        <li><a href="https://lpnu.ua/zh">中文</a></li>
+      </ul>
+
+      <form class="search" role="search" action="https://lpnu.ua/search" method="get">
+        <input type="search" name="keys" placeholder="Пошук" aria-label="Пошук">
+        <button type="submit" aria-label="Шукати">&#128269;</button>
+      </form>
+
+      <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false"
+              onclick="var n=document.getElementById('main-nav');var o=n.classList.toggle('is-open');this.setAttribute('aria-expanded',o)">
+        Меню
+      </button>
+    </div>
+  </div>
+
+  <nav class="main-nav" id="main-nav" aria-label="Головна навігація">
+    <ul>
+      <li>
+        <a href="https://lpnu.ua/lvivska-politekhnika">Політехніка</a>
+        <ul class="submenu">
+          <li><a href="https://lpnu.ua/lvivska-politekhnika">Про Університет</a></li>
+          <li><a href="https://lpnu.ua/rektor">Ректор Університету</a></li>
+          <li><a href="https://lpnu.ua/lvivska-politekhnika/kerivnytstvo-universytetu">Керівництво Університету</a></li>
+          <li><a href="https://lpnu.ua/vchena-rada">Вчена рада Університету</a></li>
+          <li><a href="https://lpnu.ua/pryimalna-komisiia">Приймальна комісія</a></li>
+          <li><a href="https://lpnu.ua/lvivska-politekhnika/2030">Стратегія 2030</a></li>
+          <li><a href="https://lpnu.ua/istoriia-universytetu">Історія Університету</a></li>
+          <li><a href="https://lpnu.ua/public-information">Публічна інформація</a></li>
+          <li><a href="https://lpnu.ua/documents">Нормативні документи</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://lpnu.ua/institutes">Інститути</a>
+        <ul class="submenu">
+          <li><a href="https://lpnu.ua/iard">Архітектура та дизайн</a></li>
+          <li><a href="https://lpnu.ua/ibib">Будівництво, інфраструктура та безпека життєдіяльності</a></li>
+          <li><a href="https://lpnu.ua/ivbi">Врядування та бізнесу</a></li>
+          <li><a href="https://lpnu.ua/igdg">Геодезія</a></li>
+          <li><a href="https://lpnu.ua/igsn">Гуманітарні та соціальні науки</a></li>
