@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>header#hero_container — Львівська політехніка</title>
+<style>
+  :root {
+    --brand: #8c1b2f;
+    --brand-dark: #5f1020;
+    --text: #fff;
+    --line: rgba(255,255,255,.25);
+    --menu-h: 56px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Roboto, Arial, sans-serif; color: #222; background: #f4f4f4; }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; margin: 0; padding: 0; }
+
+  /* ---------- контейнер-«герой» ---------- */
+  header#hero_container {
+    position: relative;
+    color: var(--text);
+    background:
+      linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.25) 45%, rgba(0,0,0,.7) 100%),
+      url("https://lpnu.ua/sites/default/files/default_images/Lviv-Polytechnic_default.jpg") center / cover no-repeat,
+      var(--brand-dark);
+    min-height: 560px;
+    display: flex;
+    flex-direction: column;
+  }
+  .hero__skip {
+    position: absolute; left: -9999px; top: 0; background: #fff; color: #000; padding: 8px 12px; z-index: 100;
+  }
+  .hero__skip:focus { left: 8px; top: 8px; }
+
+  /* ---------- верхній ряд: логотип + мови + пошук ---------- */
+  .hero__top {
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    padding: 16px 32px;
+  }
+  .hero__logo img { display: block; height: 72px; width: auto; }
+  .hero__logo-text { font-size: 18px; line-height: 1.2; font-weight: 600; max-width: 260px; }
+  .hero__logo { display: flex; align-items: center; gap: 14px; }
+
+  .hero__tools { display: flex; align-items: center; gap: 20px; }
+  .lang { display: flex; gap: 4px; }
+  .lang a {
+    padding: 4px 8px; font-size: 13px; border-radius: 3px; opacity: .8;
+  }
+  .lang a:hover { opacity: 1; background: var(--line); }
+  .lang a[aria-current="true"] { opacity: 1; background: var(--brand); }
+
+  .search { position: relative; }
+  .search input {
+    width: 200px; padding: 8px 36px 8px 12px; border: 1px solid var(--line);
+    border-radius: 20px; background: rgba(255,255,255,.12); color: #fff; font-size: 14px;
+  }
+  .search input::placeholder { color: rgba(255,255,255,.7); }
+  .search input:focus { outline: 2px solid #fff; background: rgba(255,255,255,.2); }
+  .search button {
+    position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+    border: 0; background: none; color: #fff; cursor: pointer; font-size: 16px;
+  }
+
+  .nav-toggle {
+    display: none; background: none; border: 1px solid var(--line); color: #fff;
+    padding: 8px 12px; border-radius: 4px; cursor: pointer; font-size: 14px;
+  }
+
+  /* ---------- головне меню ---------- */
+  .main-nav { background: rgba(95,16,32,.85); backdrop-filter: blur(4px); }
+  .main-nav > ul { display: flex; flex-wrap: wrap; padding: 0 32px; }
+  .main-nav > ul > li { position: relative; }
+  .main-nav > ul > li > a {
+    display: block; padding: 0 18px; line-height: var(--menu-h);
+    font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: .03em;
+  }
+  .main-nav > ul > li:hover > a,
+  .main-nav > ul > li:focus-within > a { background: var(--brand); }
+
+  .submenu {
+    position: absolute; top: 100%; left: 0; min-width: 300px; max-height: 70vh; overflow-y: auto;
+    background: #fff; color: #222; box-shadow: 0 8px 24px rgba(0,0,0,.3);
+    opacity: 0; visibility: hidden; transform: translateY(6px);
+    transition: opacity .15s, transform .15s, visibility .15s; z-index: 50;
+  }
+  li:hover > .submenu, li:focus-within > .submenu { opacity: 1; visibility: visible; transform: none; }
+  .submenu a { display: block; padding: 9px 18px; font-size: 14px; border-bottom: 1px solid #eee; }
+  .submenu a:hover { background: #f6e7ea; color: var(--brand); }
+
+  /* ---------- головна новина ---------- */
+  .hero__news {
+    flex: 1; display: flex; align-items: flex-end;
+    padding: 40px 32px 24px;
+  }
+  .hero__news h2 {
+    margin: 0; max-width: 820px; font-size: clamp(24px, 3.2vw, 42px); line-height: 1.2;
+    text-shadow: 0 2px 10px rgba(0,0,0,.6);
+  }
+  .hero__news h2 a:hover { text-decoration: underline; }
+
+  /* ---------- нижня смуга: швидкі посилання + партнери ---------- */
+  .hero__bottom {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 16px 32px; background: rgba(0,0,0,.45); border-top: 1px solid var(--line);
+  }
+  .quick { display: flex; flex-wrap: wrap; gap: 10px; }
+  .quick a {
+    padding: 8px 16px; border: 1px solid var(--line); border-radius: 20px; font-size: 14px;
+    background: rgba(255,255,255,.08); transition: background .15s;
+  }
+  .quick a:hover { background: var(--brand); border-color: var(--brand); }
+  .partners { display: flex; align-items: center; gap: 18px; }
+  .partners img { display: block; height: 40px; width: auto; background: #fff; border-radius: 4px; padding: 3px 6px; }
+
+  /* ---------- адаптив ---------- */
+  @media (max-width: 900px) {
+    .hero__top { padding: 12px 16px; flex-wrap: wrap; }
+    .hero__logo-text { display: none; }
+    .nav-toggle { display: inline-block; }
+    .main-nav { display: none; }
+    .main-nav.is-open { display: block; }
+    .main-nav > ul { flex-direction: column; padding: 0; }
+    .main-nav > ul > li > a { padding: 0 16px; border-bottom: 1px solid var(--line); }
+    .submenu { position: static; opacity: 1; visibility: visible; transform: none; display: none; max-height: none; box-shadow: none; }
+    li:hover > .submenu { display: block; }
+    .hero__news, .hero__bottom { padding-left: 16px; padding-right: 16px; }
+    .search input { width: 140px; }
+  }
+</style>
+</head>
+<body>
+
+<header id="hero_container">
+  <a class="hero__skip" href="#main-content">Перейти до основного вмісту</a>
+
+  <!-- 1. Верхній ряд -->
+  <div class="hero__top">
+    <a class="hero__logo" href="https://lpnu.ua/">
+      <img src="https://lpnu.ua/themes/lpnu/logo.png" alt="Офіційний логотип Львівської політехніки">
+      <span class="hero__logo-text">Національний університет «Львівська політехніка»</span>
+    </a>
+
+    <div class="hero__tools">
+      <ul class="lang" aria-label="Мова">
+        <li><a href="https://lpnu.ua/" aria-current="true">UK</a></li>
+        <li><a href="https://lpnu.ua/en">EN</a></li>
+        <li><a href="https://lpnu.ua/de">DE</a></li>
+        <li><a href="https://lpnu.ua/es">ES</a></li>
+        <li><a href="https://lpnu.ua/fr">FR</a></li>
+        <li><a href="https://lpnu.ua/it">IT</a></li>
+        <li><a href="https://lpnu.ua/pl">PL</a></li>
+        <li><a href="https://lpnu.ua/zh">中文</a></li>
+      </ul>
+
+      <form class="search" role="search" action="https://lpnu.ua/search" method="get">
+        <input type="search" name="keys" placeholder="Пошук" aria-label="Пошук">
+        <button type="submit" aria-label="Шукати">&#128269;</button>
+      </form>
+
+      <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false"
+              onclick="var n=document.getElementById('main-nav');var o=n.classList.toggle('is-open');this.setAttribute('aria-expanded',o)">
+        Меню
+      </button>
+    </div>
+  </div>
+
+  <!-- 2. Головне меню -->
+  <nav class="main-nav" id="main-nav" aria-label="Головна навігація">
+    <ul>
+      <li>
+        <a href="https://lpnu.ua/lvivska-politekhnika">Політехніка</a>
+        <ul class="submenu">
+          <li><a href="https://lpnu.ua/lvivska-politekhnika">Про Університет</a></li>
+          <li><a href="https://lpnu.ua/rektor">Ректор Університету</a></li>
+          <li><a href="https://lpnu.ua/lvivska-politekhnika/kerivnytstvo-universytetu">Керівництво Університету</a></li>
+          <li><a href="https://lpnu.ua/vchena-rada">Вчена рада Університету</a></li>
+          <li><a href="https://lpnu.ua/pryimalna-komisiia">Приймальна комісія</a></li>
+          <li><a href="https://lpnu.ua/lvivska-politekhnika/2030">Стратегія 2030</a></li>
+          <li><a href="https://lpnu.ua/istoriia-universytetu">Історія Університету</a></li>
+          <li><a href="https://lpnu.ua/public-information">Публічна інформація</a></li>
+          <li><a href="https://lpnu.ua/documents">Нормативні документи</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://lpnu.ua/institutes">Інститути</a>
+        <ul class="submenu">
+          <li><a href="https://lpnu.ua/iard">Архітектура та дизайн</a></li>
+          <li><a href="https://lpnu.ua/ibib">Будівництво, інфраструктура та безпека життєдіяльності</a></li>
+          <li><a href="https://lpnu.ua/ivbi">Врядування та бізнесу</a></li>
+          <li><a href="https://lpnu.ua/igdg">Геодезія</a></li>
+          <li><a href="https://lpnu.ua/igsn">Гуманітарні та соціальні науки</a></li>
+          <li><a href="https://lpnu.ua/inem">Економіка і менеджмент</a></li>
+          <li><a href="https://lpnu.ua/iesk">Енергетика та системи керування</a></li>
+          <li><a href="https://lpnu.ua/ikte">Інформаційно-комунікаційних технологій</a></li>
+          <li><a href="https://lpnu.ua/ikni">Комп'ютерні науки</a></li>
+          <li><a href="https://lpnu.ua/ikta">Комп'ютерні технології, автоматика</a></li>
+          <li><a href="https://lpnu.ua/imit">Механічна інженерія та транспорт</a></li>
+          <li><a href="https://lpnu.ua/ipmt">Поліграфії та медійних технологій</a></li>
+          <li><a href="https://lpnu.ua/ipro">Професійний розвиток та неперервна освіта</a></li>
+          <li><a href="https://lpnu.ua/ippo">Право, психологія та інноваційна освіта</a></li>
+          <li><a href="https://lpnu.ua/imfn">Прикладна математика</a></li>
+          <li><a href="https://lpnu.ua/ikhkht">Хімія та хімічні технології</a></li>
+          <li><a href="https://lpnu.ua/miok">Освіта, культура та зв’язки з діаспорою</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://lpnu.ua/osvita">Освіта</a>
+        <ul class="submenu">
+          <li><a href="https://lpnu.ua/osvita/pro-osvitni-programy">Про освітні програми</a></li>
+          <li><a href="http://directory.lpnu.ua">Каталог освітніх програм</a></li>
+          <li><a href="https://lpnu.ua/mikrokvalifikatsii">Мікрокваліфікації</a></li>
+          <li><a href="https://lpnu.ua/doktorantura-ta-aspirantura">Відділ докторантури та аспірантури</a></li>
+          <li><a href="https://lpnu.ua/tsdn">Центр дистанційного навчання</a></li>
+          <li><a href="https://lpnu.ua/mizhnarodnyi-ofis">Міжнародний офіс</a></li>
+          <li><a href="https://lpnu.ua/colleges">Коледжі Львівської політехніки</a></li>
+          <li><a href="https://lpnu.ua/hrafiky-navchalnoho-protsesu">Графіки навчального процесу</a></li>
+          <li><a href="https://lpnu.ua/rozklad-zaniat-ta-ekzameniv">Розклад занять та екзаменів</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://lpnu.ua/nauka">Наука</a>
+        <ul class="submenu">
+          <li><a href="https://lpnu.ua/nauka">Наука у Львівській політехніці</a></li>
+          <li><a href="https://lpnu.ua/nauka/suprovid-naukovoi-diialnosti">Супровід наукової діяльності</a></li>
+          <li><a href="https://lpnu.ua/ntr">Науково-технічна рада</a></li>
+          <li><a href="https://lpnu.ua/nauka/naukovi-vydannia">Наукові видання</a></li>
+          <li><a href="https://lpnu.ua/nauka/naukovi-konferentsii">Наукові конференції</a></li>
+          <li><a href="https://lpnu.ua/research-unit">Наукові підрозділи</a></li>
+          <li><a href="https://lpnu.ua/dissertations-directory">Каталог дисертацій</a></li>
+          <li><a href="https://library.lpnu.ua/">Науково-технічна бібліотека</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://lpnu.ua/projects">Проєкти</a>
+        <ul class="submenu">
+          <li><a href="https://lpnu.ua/projects">Активні проєкти</a></li>
+          <li><a href="https://lpnu.ua/proiektnyi-ofis">Проєктний офіс</a></li>
+          <li><a href="https://lpnu.ua/ofis-infrastrukturnykh-proiektiv">Офіс інфраструктурних проєктів</a></li>
+        </ul>
+      </li>
+      <li><a href="https://lpnu.ua/vstupnyku">Вступнику</a></li>
+      <li><a href="https://lpnu.ua/studentu">Студенту</a></li>
+      <li><a href="https://lpnu.ua/pratsivnyku">Працівнику</a></li>
+      <li><a href="https://lpnu.ua/vypusknyku">Випускнику</a></li>
+    </ul>
+  </nav>
+
+  <!-- 3. Головна новина -->
+  <div class="hero__news">
+    <h2>
+      <a href="https://lpnu.ua/news/vid-atomnoi-enerhetyky-do-mentalnoi-stiikosti-pidlitkiv-studenty-lvivskoi-politekhniky">
+        Від атомної енергетики до ментальної стійкості підлітків: студенти Львівської політехніки перемогли в обласному конкурсі проєктів
+      </a>
+    </h2>
+  </div>
+
+  <!-- 4. Швидкі посилання + партнери -->
+  <div class="hero__bottom">
+    <nav class="quick" aria-label="Швидкі посилання">
+      <a href="https://lpnu.ua/zymovyi-vstup-2027">Зимовий вступ</a>
+      <a href="https://lpnu.ua/reflections">З ректорського столу</a>
+      <a href="https://lpnu.ua/politekhniky-dlia-peremohy">Політехніки — для перемоги</a>
+      <a href="https://lpnu.ua/knyha-pamiati">Книга пам'яті</a>
+    </nav>
+    <div class="partners">
+      <a href="http://tsus.lpnu.ua/"><img src="https://lpnu.ua/themes/lpnu/images/LPNU_logo_tech-startup-school.png" alt="Логотип Tech Startup School"></a>
+      <a href="https://techbs.lpnu.ua/"><img src="https://lpnu.ua/themes/lpnu/images/LPNU_logo_tech-business-school.png" alt="Логотип Tech Business School"></a>
+      <a href="http://tsus.lpnu.ua/sid"><img src="https://lpnu.ua/themes/lpnu/images/LPNU_logo_SID-city-scientific-park.png" alt="Логотип наукового парку SID City"></a>
+    </div>
+  </div>
+</header>
+
+<main id="main-content" style="padding:32px;">Основний вміст сторінки…</main>
+
+</body>
+</html>
